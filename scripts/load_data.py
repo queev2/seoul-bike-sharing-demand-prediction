@@ -1,5 +1,3 @@
-"""Aufruf aus dem Projektordner: python scripts/load_data.py"""
-
 import sys
 from pathlib import Path
 
@@ -19,7 +17,6 @@ def main() -> None:
   print(df["season"].value_counts().to_string())
   print(f"\nFehlende Werte: {int(df.isna().sum().sum())}")
 
-  # Funktionstest: im echten Experiment fit() nur auf den Trainingsdaten
   prep = Preprocessor().fit(df)
   restored = prep.inverse_y(prep.transform_y(df))
   print(f"X-Form: {prep.transform_x(df).shape}")
